@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Phiếu thăm khám da | LeMie Beauty &amp; Spa</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f1;--card:#fff;--ink:#17302b;--soft:#5b716b;--line:#cfded8;--main:#1f6255;--rose:#a94662}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;padding-bottom:110px}
+header{background:var(--main);color:#fff;padding:18px 16px}
+header div,main{max-width:1040px;margin:auto}
+h1{font-size:22px;margin:0}h2{font-size:18px;color:var(--main);margin:22px 0 4px}h3{font-size:14px;margin:18px 0 8px}
+main{display:grid;gap:16px;padding:0 14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px}
+nav button{white-space:nowrap;text-align:left}
+nav button.on{background:var(--main);border-color:var(--main);color:#fff}
+nav small{margin-left:8px;opacity:.75}
+section{display:none;background:var(--card);border-radius:14px;padding:0 16px 20px}
+section.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;border:1px solid var(--line);border-radius:22px;padding:8px 14px}
+.chips input:checked+span{background:var(--main);border-color:var(--main);color:#fff}
+.chips input:checked+span:before{content:"✓ "}
+.chips input:focus-visible+span,button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input[type=text],input[type=tel],input[type=date],textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
+.other{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 14px}
+.step{display:flex;justify-content:space-between;margin-top:24px}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+footer .go{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+#msg{position:fixed;bottom:125px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;width:max-content;max-width:92%;z-index:3}
+#msg:empty{display:none}
+@media(min-width:800px){body{padding-bottom:80px}main{grid-template-columns:240px 1fr;align-items:start}nav{flex-direction:column;top:12px;margin-top:16px;padding:0}section{margin-top:16px;padding:0 24px 24px}}
+@media(max-width:500px){footer button{flex:1 1 30%;padding:8px 4px;font-size:13px}}
+@media print{header{color:#000;background:none}nav,footer,.step,#msg{display:none!important}body{padding:0;background:#fff}main{display:block}section{display:block;padding:0}label:has(input:not(:checked)){display:none}}
+</style>
+</head>
+<body>
+<header><div><h1>Phiếu thăm khám và đánh giá da</h1>LeMie Beauty &amp; Spa</div></header>
+<main><nav id="nav"></nav><form id="f" autocomplete="off"></form></main>
+<footer>
+<button class="go" data-a="mail">Gửi email</button>
+<button data-a="share">Chia sẻ file</button>
+<button data-a="word">Tải Word</button>
+<button data-a="print">In / Lưu PDF</button>
+<button data-a="copy">Sao chép</button>
+<button data-a="reset">Khách mới</button>
+</footer>
+<div id="msg" role="status"></div>
+<script>
+const EMAIL="lemiebeauty1610@gmail.com",KEY="lemie-phieu";
+/* [tiêu đề, loại: t=chữ d=ngày p=điện thoại a=ghi chú r=chọn 1 c=chọn nhiều, lựa chọn] */
+const DATA=[
+["Khách hàng",[
+["Họ và tên","t"],["Số điện thoại","p"],["Ngày sinh","d"],["Ngày thăm khám","d"],["Giới tính","r","Nữ|Nam|Khác"],["Địa chỉ","t"],["Nghề nghiệp","t"],["Facebook","t"]]],
+["Nhu cầu & tiền sử",[
+["Yêu cầu tư vấn dịch vụ","c","Chăm sóc da cơ bản|Chăm sóc da mụn|Phục hồi da|Cấp ẩm|Cải thiện thâm, nám|Làm sáng, đều màu da|Chemical Peel|Peel căng bóng|Hỗ trợ trẻ hóa da|Khác"],
+["Tình trạng da hiện tại","c","Da dầu, nhiều bã nhờn|Da khô, bong tróc|Da thiếu ẩm|Da nhạy cảm|Da nổi mụn|Da thâm, không đều màu|Da nám, tàn nhang|Da lão hóa|Da yếu, dễ kích ứng|Khác"],
+["Muốn được tư vấn","c","Dịch vụ chăm sóc da|Routine skincare tại nhà|Sản phẩm dược mỹ phẩm|Liệu trình chăm sóc da định kỳ"],
+["Chi phí dự kiến","r","Dưới 200.000đ|200.000–500.000đ|500.000–1.000.000đ|Trên 1.000.000đ"],
+["Tiền sử bệnh lý và dị ứng","c","Dị ứng mỹ phẩm|Dị ứng thuốc|Dị ứng thành phần mỹ phẩm|Từng bị kích ứng da|Đang có bệnh lý da liễu|Không ghi nhận|Khác"],
+["Mong muốn của khách","c","Giảm mụn|Giảm thâm|Cải thiện nám, sạm|Da sáng và đều màu|Cấp ẩm, mềm mịn|Phục hồi da khỏe|Cải thiện nếp nhăn|Khác"],
+["Đã dùng dịch vụ ở đâu","c","Spa|Phòng khám da liễu|Bệnh viện|Tự chăm sóc tại nhà|Chưa từng sử dụng"]]],
+["Đánh giá bề mặt",[
+["Loại da","r","Da dầu|Da khô|Da thường|Hỗn hợp thiên dầu|Hỗn hợp thiên khô|Da nhạy cảm"],
+["Lỗ chân lông","c","Nhỏ, khó thấy|Trung bình|To vùng chữ T|To vùng má|To toàn mặt|Có bít tắc"],
+["Tình trạng khỏe của da","c","Khỏe, ổn định|Hơi nhạy cảm|Dễ kích ứng|Khô căng, thiếu ẩm|Yếu, dễ đỏ rát|Tổn thương hàng rào bảo vệ|Đang phục hồi"],
+["Nhóm mụn","c","Trứng cá thông thường (Acne vulgaris)|Trứng cá mạch lươn (Acne conglobata)|Trứng cá đỏ (Rosacea)|Liên quan nội tiết|Nghi do kích ứng mỹ phẩm|Nghi do thuốc|Mụn ẩn|Mụn đầu đen|Mụn đầu trắng|Mụn viêm|Mụn mủ|Mụn bọc|Mụn nang|Tái phát nhiều lần"],
+["Sắc tố và lão hóa","c","Thâm sau mụn|Nám mảng|Nám chân sâu|Tàn nhang|Đốm nâu|Không đều màu|Xỉn màu|Nếp nhăn|Kém săn chắc|Thiếu sức sống"],
+["Nền da","c","Khỏe|Thiếu ẩm|Dầu thừa|Nhạy cảm|Yếu|Mỏng, dễ đỏ|Tổn thương hàng rào bảo vệ|Không đều màu|Có dấu hiệu lão hóa"]]],
+["Kết quả soi da",[
+["Cấu trúc da","c","Bề mặt mịn|Sần sùi|Không đồng đều|Dày sừng|Dấu hiệu mỏng yếu|Kém săn chắc"],
+["Mụn ẩn (số lượng)","r","Không có|Ít|Trung bình|Nhiều"],["Vùng tập trung mụn ẩn","c","Trán|Cằm|Hai bên má"],
+["Độ ẩm","r","Đủ ẩm|Thiếu nhẹ|Thiếu trung bình|Thiếu nhiều"],
+["Sắc tố","c","Đều màu|Không đều màu|Thâm sau mụn|Nám|Tàn nhang|Đốm nâu|Tăng sắc tố sau viêm"],
+["Nếp nhăn","c","Chưa ghi nhận|Li ti|Vùng trán|Khóe mắt|Rãnh cười|Khóe miệng|Kém đàn hồi"],
+["Mức độ mụn","r","Nhẹ|Trung bình|Nặng|Rất nặng"],
+["Vị trí mụn","c","Trán|Hai bên má|Mũi|Cằm|Quai hàm|Ngực|Lưng|Toàn mặt"],
+["Tình trạng đi kèm","c","Thâm sau mụn|Sẹo rỗ|Đỏ sau mụn|Tiết nhiều dầu|Da nhạy cảm|Khô, bong tróc|Hàng rào bảo vệ suy yếu"]]],
+["Sinh hoạt",[
+["Môi trường làm việc","c","Văn phòng, máy lạnh|Ngoài trời, nắng|Nhiều bụi bẩn|Nóng, đổ mồ hôi|Thường xuyên di chuyển|Khác"],
+["Chế độ ăn uống","c","Cân bằng|Nhiều dầu mỡ|Ăn cay|Ăn ngọt|Ít rau, trái cây|Uống ít nước|Dùng cà phê|Ăn thất thường"],
+["Chăm sóc da tại nhà","c","Chưa có routine|Chỉ sữa rửa mặt|Toner|Serum|Kem dưỡng|Kem chống nắng|Tẩy tế bào chết|Retinol|AHA/BHA|Vitamin C|Kết hợp nhiều hoạt chất"],
+["Tiền sử treatment","c","Chemical Peel|Laser|Phi kim|Lăn kim|Điện di|Mesotherapy|Chưa từng|Khác"],
+["Kinh nguyệt","c","Đều|Không đều|Nổi mụn trước kỳ|Nổi mụn trong kỳ|Đang trong kỳ|Không muốn cung cấp"],
+["Thực phẩm bổ sung","c","Vitamin C|Vitamin E|Vitamin D|Collagen|Kẽm|Omega-3|Glutathione|Biotin|Không sử dụng|Khác"],
+["Tên thuốc","t"],["Tên mỹ phẩm","t"],["Hoạt chất","t"],["Tần suất sử dụng","t"],["Thời gian sử dụng","t"]]],
+["Phác đồ",[
+["Dịch vụ đề xuất","c","Chăm sóc da cơ bản|Làm sạch chuyên sâu|Chăm sóc da mụn|Lấy nhân mụn|Cấp ẩm chuyên sâu|Phục hồi hàng rào bảo vệ|Chemical Peel|Peel cải thiện thâm, không đều màu|Peel căng bóng|Hỗ trợ trẻ hóa|Chăm sóc sau treatment"],
+["Thời gian liệu trình","r","1 tuần|2 tuần|1 tháng|2 tháng|3 tháng|Theo tình trạng da"],
+["Tần suất thực hiện","r","1 lần/tuần|2 lần/tuần|2 tuần/lần|3–4 tuần/lần|Theo đánh giá từng buổi"],
+["Hiệu quả mong muốn","c","Da sạch thoáng|Giảm bít tắc|Hỗ trợ cải thiện mụn|Cải thiện thâm sau mụn|Da đều màu hơn|Cải thiện độ ẩm|Mềm mịn hơn|Săn chắc hơn|Hỗ trợ phục hồi nền da"],
+["Sản phẩm chăm sóc tại nhà","c","Sữa rửa mặt|Toner|Serum|Kem dưỡng|Kem chống nắng|Hỗ trợ mụn|Phục hồi|Tẩy tế bào chết"],
+["Ghi chú phác đồ","a"]]]];
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],f=$("#f");
+const TYPE={t:"text",p:"tel",d:"date"},ALONE=/^(Không ghi nhận|Chưa từng.*|Không sử dụng|Chưa ghi nhận|Không muốn cung cấp|Chưa có routine)$/;
+f.innerHTML=DATA.map(([title,fields],s)=>`<section><h2>${title}</h2><div class="${s?"":"grid"}">`+fields.map(([l,t,o],i)=>{
+const n=`q${s}_${i}`;
+let h=o?`<div class="chips">${o.split("|").map(v=>`<label><input type="${t=="r"?"radio":"checkbox"}" name="${n}" value="${v}"><span>${v}</span></label>`).join("")}</div>`+(/\|Khác$/.test(o)?`<input class="other" type="text" name="${n}x" placeholder="Ghi rõ mục khác" aria-label="${l}: mục khác">`:"")
+:t=="a"?`<textarea name="${n}" rows="4" aria-label="${l}"></textarea>`:`<input type="${TYPE[t]}" name="${n}" aria-label="${l}">`;
+return `<div><h3>${l}</h3>${h}</div>`}).join("")+`</div><div class="step"><button type="button" data-go="${s-1}" ${s?"":"style='visibility:hidden'"}>Quay lại</button>${s<DATA.length-1?`<button type="button" data-go="${s+1}">Tiếp theo</button>`:""}</div></section>`).join("");
+$("#nav").innerHTML=DATA.map(([t],s)=>`<button data-go="${s}">${t}<small></small></button>`).join("");
+
+function go(s){all("section").forEach((e,i)=>e.classList.toggle("on",i==s));all("#nav button").forEach((e,i)=>e.classList.toggle("on",i==s));$("#nav").children[s].scrollIntoView({block:"nearest",inline:"nearest"})}
+function answers(){return DATA.map(([title,fields],s)=>[title,fields.map(([l],i)=>{
+const n=`q${s}_${i}`,v=all(`[name=${n}]`).filter(e=>e.type=="radio"||e.type=="checkbox"?e.checked:e.value.trim()).map(e=>e.value.trim()),x=$(`[name=${n}x]`);
+if(x&&x.value.trim())v.push("Ghi rõ: "+x.value.trim());return[l,v.join(", ")]}).filter(r=>r[1])])}
+function save(){answers().forEach(([,r],s)=>$("#nav").children[s].querySelector("small").textContent=r.length+"/"+DATA[s][1].length);
+try{localStorage.setItem(KEY,JSON.stringify(all("#f input,#f textarea").map(e=>e.type=="radio"||e.type=="checkbox"?e.checked:e.value)))}catch(e){}}
+function today(){const d=new Date();$("[name=q0_3]").value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function say(t){$("#msg").textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$("#msg").textContent="",5000)}
+
+const name=()=>$("[name=q0_0]").value.trim();
+const text=()=>"PHIẾU THĂM KHÁM DA - LeMie Beauty & Spa\n"+answers().filter(a=>a[1].length).map(([t,r])=>"\n"+t.toUpperCase()+"\n"+r.map(x=>"- "+x.join(": ")).join("\n")).join("\n");
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>");
+const fileName=ext=>"Phieu-da_"+(name()||"khach").replace(/[\\/:*?"<>|\s]+/g,"-")+"_"+$("[name=q0_3]").value+ext;
+function download(){const html='<meta charset="utf-8"><body style="font-family:Arial"><h2>PHIẾU THĂM KHÁM DA - LeMie Beauty &amp; Spa</h2>'+answers().filter(a=>a[1].length).map(([t,r])=>`<h3>${esc(t)}</h3><table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">${r.map(([k,v])=>`<tr><td width="30%"><b>${k}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>`).join("");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+html],{type:"application/msword"}));a.download=fileName(".doc");a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function copy(){try{await navigator.clipboard.writeText(text());return true}catch(e){return false}}
+
+const ACT={
+async mail(){const ok=await copy();say(ok?"Đã sao chép phiếu. Nếu email bị thiếu nội dung, hãy dán vào thư.":"Nếu email bị thiếu nội dung, hãy tải Word và đính kèm.");
+location.href=`mailto:${EMAIL}?subject=${encodeURIComponent("Phiếu da - "+name()+" - "+$("[name=q0_1]").value)}&body=${encodeURIComponent(text())}`},
+async share(){const file=new File([text()],fileName(".txt"),{type:"text/plain"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:file.name})}catch(e){}}
+else{download();say("Máy này không chia sẻ trực tiếp được. Đã tải file Word, hãy đính kèm vào email.")}},
+word(){download();say("Đã tải file Word")},
+print(){window.print()},
+async copy(){say(await copy()?"Đã sao chép, dán vào Zalo hoặc email":"Không sao chép được, hãy tải Word")},
+reset(b){if(b.dataset.sure){f.reset();today();save();go(0);say("Đã xóa phiếu cũ")}else{b.dataset.sure=1;b.textContent="Bấm lần nữa để xóa";setTimeout(()=>{delete b.dataset.sure;b.textContent="Khách mới"},3000)}}
+};
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.go){go(+b.dataset.go);scrollTo(0,0)}
+if(b.dataset.a){if(!["reset","print"].includes(b.dataset.a)&&(!name()||!$("[name=q0_1]").value.trim())){go(0);say("Hãy nhập họ tên và số điện thoại trước");return}ACT[b.dataset.a](b)}});
+f.addEventListener("submit",e=>e.preventDefault());
+f.addEventListener("change",e=>{const c=e.target;if(c.type=="checkbox"&&c.checked)all(`[name=${c.name}]`).forEach(o=>{if(o!=c&&(ALONE.test(c.value)||ALONE.test(o.value)))o.checked=false});save()});
+f.addEventListener("input",save);
+
+today();
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d)all("#f input,#f textarea").forEach((e,i)=>{if(e.type=="radio"||e.type=="checkbox")e.checked=d[i];else e.value=d[i]})}catch(e){}
+save();go(0);
+</script>
+</body>
+</html>
